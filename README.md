@@ -1,0 +1,45 @@
+# Messenger — Hometown Edition
+
+A new world built on the rebuilt Messenger engine (see `../messenger-clone` for the 1:1
+rebuild of https://messenger.abeto.co that this project forks).
+
+**Goal**: the same delivery-quest game, set in the developer's hometown —
+**Chengalai, Taliparamba, Kannur, Kerala, India (12.0364, 75.4835)** — with world geometry
+derived from real location data instead of abeto's hand-made island.
+
+## What makes it "hometown"
+
+- **Satellite ground**: Esri World Imagery tiles (zoom 20) stitched at runtime into a
+  stylized (saturated + posterized) texture and blended into the terrain shader on
+  up-facing surfaces only (`src/lib/hometown/tiles.js`, `world.js`).
+- **Real streets and houses**: OpenStreetMap building footprints (697) and road
+  centerlines (37) for the ±80 m window around home, extracted from the Kerala extract
+  with pyrosm (`tools/extract-osm-pbf.py`), extruded into low-poly Kerala-style blocks
+  (cream walls, red-oxide roofs) and road ribbons placed on the true terrain via raycast
+  against the planet's collision collider.
+- **Hometown intro dialogue**: the opening lines are rewritten for Chengalai/Taliparamba
+  (`src/lib/chunks/app-npcs.js`, `introTexts`).
+
+## Tooling
+
+- `tools/fetch-tiles.mjs <s> <w> <n> <e> <zoom> <outDir>` — Esri World Imagery tile dump.
+- `tools/extract-osm-pbf.py <pbf> <s> <w> <n> <e> <out.json>` — OSM vectors → osm.json
+  (local meters, equirectangular), same schema as the Overpass fetcher.
+- `tools/fetch-osm.mjs` — Overpass API variant (kept as backup; public mirrors were flaky).
+- `tools/probe-sequence.mjs` / `eval.mjs` / `expr-*.js` — headless CDP verification.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+## Status
+
+- [x] Engine forked from the 1:1 clone
+- [x] Satellite ortho ground (z20 tiles, shader blend)
+- [x] OSM buildings + roads placed on the planet
+- [x] Hometown intro dialogue
+- [ ] Quest text rewrite (currently the original delivery stories)
+- [ ] Deploy (GitHub Pages)

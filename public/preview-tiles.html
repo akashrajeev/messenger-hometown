@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8" /><style>body{margin:0;background:#222}canvas{display:block}</style></head>
+  <body>
+    <canvas id="c"></canvas>
+    <script type="module">
+      const man = await (await fetch('/assets/hometown/tiles18/manifest.json')).json();
+      const TILE = 256;
+      const nx = man.x1 - man.x0 + 1, ny = man.y1 - man.y0 + 1;
+      const c = document.getElementById('c');
+      c.width = nx * TILE; c.height = ny * TILE;
+      const ctx = c.getContext('2d');
+      const jobs = [];
+      for (let x = man.x0; x <= man.x1; x++)
+        for (let y = man.y0; y <= man.y1; y++) {
+          const im = new Image();
+          jobs.push(
+            new Promise((res) => {
+              im.onload = () => { ctx.drawImage(im, (x - man.x0) * TILE, (y - man.y0) * TILE, TILE, TILE); res(); };
+              im.onerror = res;
+              im.src = `/assets/hometown/tiles18/${man.zoom}/${x}/${y}.jpg`;
+            }),
+          );
+        }
+      await Promise.all(jobs);
+      window.__ready = true;
+    </script>
+  </body>
+</html>
