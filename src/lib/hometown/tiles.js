@@ -6,7 +6,7 @@ import { client$1 } from '../chunks/app-core.js';
 const TILE = 256;
 
 async function fetchManifest() {
-  const r = await fetch(`${client$1.absolutePath}/assets/hometown/tiles20/manifest.json`);
+  const r = await fetch(`${client$1.absolutePath}/assets/hometown/tiles19/manifest.json`);
   if (!r.ok) throw new Error('hometown manifest missing');
   return r.json();
 }
@@ -54,7 +54,7 @@ export async function loadHometownGround() {
           const im = new Image();
           im.onload = () => { ctx.drawImage(im, (x - man.x0) * TILE, (y - man.y0) * TILE, TILE, TILE); res(); };
           im.onerror = rej;
-          im.src = `${client$1.absolutePath}/assets/hometown/tiles20/${man.zoom}/${x}/${y}.jpg`;
+          im.src = `${client$1.absolutePath}/assets/hometown/tiles19/${man.zoom}/${x}/${y}.jpg`;
         }),
       );
     }

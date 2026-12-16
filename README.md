@@ -9,9 +9,15 @@ derived from real location data instead of abeto's hand-made island.
 
 ## What makes it "hometown"
 
-- **Satellite ground**: Esri World Imagery tiles (zoom 20) stitched at runtime into a
-  stylized (saturated + posterized) texture and blended into the terrain shader on
-  up-facing surfaces only (`src/lib/hometown/tiles.js`, `world.js`).
+- **Satellite ground**: Esri World Imagery tiles (zoom 19 — z20 is grey void at this
+  latitude) stitched at runtime into a stylized (saturated + posterized) texture and blended
+  into the terrain shader on up-facing surfaces only (`src/lib/hometown/tiles.js`,
+  `world.js`). The village's baked terrain elements are a single element id, so walls vs
+  roofs vs ground are separated by the radial surface normal
+  (`dot(wNorm, normalize(wPos - planetCenter))`): vertical = whitewash, sloped = red-oxide
+  roof, flat = satellite ortho.
+- **Coconut palms**: 220 stylized instanced palms scattered onto satellite-green pixels of
+  the ortho plus both sides of every road in the window (`src/lib/hometown/palms.js`).
 - **Real streets and houses**: OpenStreetMap building footprints (697) and road
   centerlines (37) for the ±80 m window around home, extracted from the Kerala extract
   with pyrosm (`tools/extract-osm-pbf.py`), extruded into low-poly Kerala-style blocks

@@ -16,6 +16,7 @@ import {
 } from '../chunks/vendor-three-core.js';
 import { client$1 } from '../chunks/app-core.js';
 import { loadHometownGround } from './tiles.js';
+import { applyPalms } from './palms.js';
 
 // the ~160m hometown window maps onto the ~80-unit planet footprint
 export const METERS_TO_UNITS = 0.5;
@@ -145,6 +146,8 @@ function patchTerrainMaterial(mat, ground, bb) {
   const hu = m.gwH * METERS_TO_UNITS;
   const cx = (bb.min.x + bb.max.x) / 2;
   const cz = (bb.min.z + bb.max.z) / 2;
+  const cy = (bb.min.y + bb.max.y) / 2;
+  const DEBUG = location.hash.includes('debug');
   mat.uniforms.tHometown = { value: ground.texture };
   // world xz (planet-relative) -> ortho uv, anchored so the home center lands on the texture center
   mat.uniforms.uHometownScale = { value: new Vector2(1 / wu, -1 / hu) };
@@ -152,17 +155,43 @@ function patchTerrainMaterial(mat, ground, bb) {
     value: new Vector2(-m.gwWest / m.gwW + 0 - cx / wu, 1 - m.gwNorth / m.gwH + 0 - cz * -1 / hu),
   };
   mat.uniforms.uHometownBlend = { value: 1 };
-  mat.fragmentShader =
-    mat.fragmentShader
-      .replace(
+  mat.uniforms.uHometownUp = { value: new Vector3(cx, cy, cz) };
+  if (DEBUG) {
+    // rainbow-by-elementId: identify what each baked terrain element is
+    mat.fragmentShader =
+      mat.fragmentShader.replace(
         'uniform sampler2D tNoiseTerrain;',
         'uniform sampler2D tNoiseTerrain;\nuniform sampler2D tHometown;\nuniform vec2 uHometownScale;\nuniform vec2 uHometownOffset;\nuniform float uHometownBlend;',
       )
       .replace(
+        /baseColor = applyTerrainColor\(wNorm, wPos, texture2D\(tColors, colorUV\)\.rgb\);/,
+        'baseColor = hsv2rgb(vec3(float(vElementId) * 0.17 + 0.05, 0.85, 0.95));',
+      )
+      .replace(
         /baseColor = texture2D\(tColors, vUv\)\.rgb;\n(\s*\n\s*)\/\/ TODO: add noise to manmade elements\?/,
         (_m, ws) =>
-          'float hGround = smoothstep(0.3, 0.6, wNorm.y);\n' +
-          'baseColor = mix(baseColor, mix(texture2D(tColors, vUv).rgb, texture2D(tHometown, wPos.xz * uHometownScale + uHometownOffset).rgb, uHometownBlend), hGround);' +
+          'baseColor = hsv2rgb(vec3(float(vElementId) * 0.17 + 0.05, 0.85, 0.95));' +
+          ws +
+          '// TODO: add noise to manmade elements?',
+      );
+    mat.needsUpdate = true;
+    return;
+  }
+  mat.fragmentShader =
+    mat.fragmentShader
+      .replace(
+        'uniform sampler2D tNoiseTerrain;',
+        'uniform sampler2D tNoiseTerrain;\nuniform sampler2D tHometown;\nuniform vec2 uHometownScale;\nuniform vec2 uHometownOffset;\nuniform float uHometownBlend;\nuniform vec3 uHometownUp;',
+      )
+      .replace(
+        /baseColor = texture2D\(tColors, vUv\)\.rgb;\n(\s*\n\s*)\/\/ TODO: add noise to manmade elements\?/,
+        (_m, ws) =>
+          'float ny = dot(wNorm, normalize(wPos - uHometownUp));\n' +
+          'vec3 ortho = texture2D(tHometown, wPos.xz * uHometownScale + uHometownOffset).rgb;\n' +
+          'vec3 roof = vec3(0.6, 0.28, 0.18);\n' +
+          'vec3 kerala = mix(baseColor, roof, smoothstep(0.45, 0.7, ny));\n' +
+          'kerala = mix(kerala, ortho, smoothstep(0.85, 0.95, ny));\n' +
+          'baseColor = mix(baseColor, kerala, uHometownBlend);' +
           ws +
           '// TODO: add noise to manmade elements?',
       );
@@ -204,6 +233,23 @@ export async function applyHometownWorld(ctrl) {
     holder.add(buildBuildings(osm, bb, half, heightAt));
     holder.add(buildRoads(osm, bb, half, heightAt));
   }
+  const extra = [];
+  if (osm) {
+    for (const r of osm.roads) {
+      for (let i = 0; i < r.path.length; i += 2) {
+        const mx = r.path[i][0] - osm.centers.cx;
+        const mz = r.path[i][1] - osm.centers.cy;
+        if (Math.abs(mx) > 70 || Math.abs(mz) > 70) continue; // stay in the hometown window
+        for (const side of [-1, 1]) {
+          const o = r.width / 2 + 2.5;
+          extra.push([mx + side * o, mz + side * o]);
+        }
+      }
+    }
+  }
+  const palms = applyPalms(ground, heightAt, 220, extra.slice(0, 80));
+  holder.add(palms.trunks, palms.crowns);
+  console.log('hometown: palms', palms.count);
   scene.add(holder);
   console.log('hometown: scene updated');
   return { applied: true, osm: !!osm, buildings: osm ? osm.buildings.length : 0 };

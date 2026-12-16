@@ -1244,7 +1244,7 @@ const questData = {
     quests: [
       {
         id: "quest-employee",
-        description: "Falling off the corporate ladder",
+        description: "A letter lost between the kads",
         steps: [
           {
             id: "office-worker-2",
@@ -1257,7 +1257,7 @@ const questData = {
             extraData: {
               uiTitle: "Next Up",
               uiIcon: "ui/quests/house.icon",
-              uiText: "Find the red cliff house and get the letter back",
+              uiText: "Find the laterite-roof house and get the letter back",
               uiColor: "#c25959",
             },
           },
@@ -1274,7 +1274,7 @@ const questData = {
               uiTitle: "Package Received",
               uiIcon: "ui/quests/officeworker.icon",
               uiText:
-                "TAKE THE BOSS'S NOTE TO THE OFFICE WORKER IN THE MAIN SQUARE",
+                "TAKE THE BOSS'S NOTE TO THE OFFICE WORKER AT THE BUS STAND",
               uiColor: "#c25959",
               receiveModel: "deliveries/note.drc",
             },
@@ -1298,7 +1298,7 @@ const questData = {
       },
       {
         id: "quest-caveman",
-        description: "A man who's hiding from something",
+        description: "A postcard and a bad knee",
         steps: [
           {
             id: "caveman",
@@ -1312,7 +1312,7 @@ const questData = {
               uiTitle: "Package Received",
               uiIcon: "ui/quests/flowerlady.icon",
               uiText:
-                "TAKE THE CAVE MAN'S POSTCARD TO THE WOMAN IN THE MAIN SQUARE",
+                "TAKE THE POSTCARD TO THE FLOWER LADY AT THE MARKET",
               uiColor: "#f3c258",
               receiveModel: "deliveries/postcard.drc",
             },
@@ -1330,7 +1330,7 @@ const questData = {
             extraData: {
               uiTitle: "Package Received",
               uiIcon: "ui/quests/cave.icon",
-              uiText: "TAKE THE CLEAN CLOTHES TO THE MAN IN THE CAVE",
+              uiText: "TAKE THE CLEAN CLOTHES TO THE UNCLE IN THE HILL HUT",
               uiColor: "#f3c258",
               receiveModel: "deliveries/clothes.drc",
             },
@@ -1354,7 +1354,7 @@ const questData = {
       },
       {
         id: "quest-scientists",
-        description: "Scientists and mixed-up deliveries",
+        description: "Doctors and mixed-up deliveries",
         steps: [
           {
             id: "factory-worker-a",
@@ -1367,7 +1367,7 @@ const questData = {
             extraData: {
               uiTitle: "Next Up",
               uiIcon: "ui/quests/frieb.icon",
-              uiText: "FIND DOCTOR FRIEB AT THE BASE OF THE MOUNTAIN TEMPLE",
+              uiText: "FIND THE DOCTOR AT THE BASE OF THE TEMPLE PATH",
               uiColor: "#66BDE6",
             },
           },
@@ -1385,7 +1385,7 @@ const questData = {
               uiTitle: "Package Received",
               uiIcon: "ui/quests/frebi.icon",
               uiText:
-                "TAKE THE GRAVITY DATA ANALYSIS TO DOCTOR FREBI, AT CAPITAL CORP",
+                "TAKE THE GRAVITY DATA ANALYSIS TO DOCTOR FREBI, AT THE TALIPARAMBA CLINIC",
               uiColor: "#66BDE6",
               receiveModel: "deliveries/samplebox.drc",
             },
@@ -1410,7 +1410,7 @@ const questData = {
       },
       {
         id: "quest-temple",
-        description: "An offering to the mountain temple",
+        description: "An offering to the Taliparamba temple",
         steps: [
           {
             id: "oldwoman",
@@ -1423,7 +1423,7 @@ const questData = {
             extraData: {
               uiTitle: "Package Received",
               uiIcon: "ui/quests/temple.icon",
-              uiText: "TAKE THE OLD WOMAN'S OFFERING TO THE MOUNTAIN TEMPLE",
+              uiText: "TAKE THE OLD AMMA'S OFFERING TO THE TEMPLE",
               uiColor: "#8cc48c",
               receiveModel: "deliveries/offering.drc",
             },
@@ -1432,7 +1432,7 @@ const questData = {
             id: "mountainman",
             ordered: !0,
             optional: !1,
-            texts: ["Oh, pastries and sake?", "My favourite."],
+            texts: ["Oh, banana fritters and payasam?", "My favourite."],
             extraData: {
               uiTitle: "Completed",
               uiIcon: "ui/quests/complete.icon",
@@ -1444,22 +1444,22 @@ const questData = {
       },
       {
         id: "quest-musician",
-        description: "A note lost at sea",
+        description: "A note lost in the backwaters",
         steps: [
           {
             id: "diver",
             ordered: !0,
             optional: !1,
             texts: [
-              "Check this out! I was diving for oysters earlier and found these old lock boxes buried in the sand.",
+              "Check this out! I was pulling fishing nets in the backwaters earlier and found these old lock boxes buried in the sand.",
               "One of them had a letter inside. It's a bit wet, but I can make out the name Dave at the top.",
               "Pretty crazy huh? I know a guy called Dave. Do you think it could be the same one?",
-              "He's probably down at smelly falls, if you want to take it to him.",
+              "He's probably down at the falls by the bridge, if you want to take it to him.",
             ],
             extraData: {
               uiTitle: "Package Received",
               uiIcon: "ui/quests/musician.icon",
-              uiText: "TAKE THE MYSTERY LETTER TO DAVE AT SMELLY FALLS",
+              uiText: "TAKE THE MYSTERY LETTER TO DAVE AT THE BACKWATER FALLS",
               uiColor: "#de794e",
               receiveModel: "deliveries/letterwet.drc",
             },
