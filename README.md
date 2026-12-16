@@ -35,11 +35,18 @@ npm install
 npm run dev
 ```
 
+## Live deployment
+
+**https://akashrajeev.github.io/messenger-hometown/** — free GitHub Pages hosting.
+Same pipeline as the clone: `.github/workflows/deploy.yml` builds `dist/` on every push to
+`main` and deploys it via `actions/deploy-pages`. Subpath-safe (`base: './'` + `relativePath`
+derived from `location.pathname`), verified live with zero console errors.
+
 ## Status
 
 - [x] Engine forked from the 1:1 clone
 - [x] Satellite ortho ground (z20 tiles, shader blend)
 - [x] OSM buildings + roads placed on the planet
 - [x] Hometown intro dialogue
+- [x] Deploy (GitHub Pages)
 - [ ] Quest text rewrite (currently the original delivery stories)
-- [ ] Deploy (GitHub Pages)
